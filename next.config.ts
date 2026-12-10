@@ -1,22 +1,15 @@
 import type { NextConfig } from "next";
 
-const isProd = process.env.NODE_ENV === "production";
-const repoName = process.env.GITHUB_REPOSITORY?.split("/")[1] || "remo-app";
-
 const nextConfig: NextConfig = {
-  // GitHub Pages用の静的エクスポート設定
+  // Cloudflare Workers の静的アセットとして配信するための静的エクスポート
   output: "export",
 
-  // GitHub Pagesのサブパス対応（https://username.github.io/repo-name/）
-  basePath: isProd ? `/${repoName}` : "",
-  assetPrefix: isProd ? `/${repoName}/` : "",
-
-  // 画像最適化はサーバーレスなので無効化
+  // 画像最適化はサーバーが無いので無効化
   images: {
     unoptimized: true,
   },
 
-  // 末尾スラッシュを追加（GitHub Pages互換性）
+  // /foo/ → /foo/index.html の形で出力する
   trailingSlash: true,
 };
 
